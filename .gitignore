@@ -1,0 +1,39 @@
+# Java/Spring build outputs
+**/target/
+**/build/
+**/*.class
+**/*.jar
+**/*.war
+
+# IDE/editor
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# Runtime logs
+*.log
+logs/
+spring-shell.log
+
+# Secrets/config
+.env
+!.evn.example
+
+# Frontend outputs (web/)
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+frontend/.eslintcache
+web/*.local
