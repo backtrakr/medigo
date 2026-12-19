@@ -11,5 +11,5 @@ dist-ssr
 *.log
 npm-debug.log*
 
-# Environemnt variables
+# Environment variables
 .env
