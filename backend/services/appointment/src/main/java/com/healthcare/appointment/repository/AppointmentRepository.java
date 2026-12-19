@@ -1,0 +1,78 @@
+package com.healthcare.appointment.repository;
+
+import com.healthcare.appointment.entity.Appointment;
+import com.healthcare.appointment.enums.AppointmentStatus;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+@Repository
+public interface AppointmentRepository extends JpaRepository<Appointment, String> {
+
+  /**
+   * Patient views their history
+   *
+   * @param patientId the id of the patient
+   * @param pageable  pagination
+   * @return list of appointments
+   */
+  Page<Appointment> findByPatientIdOrderByAppointmentDateDesc(String patientId, Pageable pageable);
+
+  /**
+   * Doctor views today's appointments
+   */
+  @Query("""
+      select a
+      from Appointment a
+      where a.doctorId = :doctorId
+        and a.appointmentDate = :date
+        and a.status in :statuses
+      order by a.startTime asc
+      """)
+  List<Appointment> findTodayAppointments(
+      @Param("doctorId") String doctorId,
+      @Param("date") LocalDate date,
+      @Param("statuses") List<AppointmentStatus> statuses);
+
+  /**
+   * Doctor views full history
+   *
+   * @param doctorId id of the doctor
+   * @param pageable pagination
+   * @return list of appointments
+   */
+  Page<Appointment> findByDoctorIdOrderByAppointmentDateDesc(String doctorId, Pageable pageable);
+
+  /**
+   * Find appointment by slot — ensures one appointment per slot
+   *
+   * @param slotId id of the slot
+   * @return appointment
+   */
+  Optional<Appointment> findBySlotId(String slotId);
+
+  /**
+   * SAGA compensation - find timed-out pending payment appointments
+   * fetch appointments stuck in PENDING_PAYMENT beyond the timeout window
+   *
+   * @param timeout timeout window
+   * @return list of appointments
+   */
+  @Query("""
+      select a from Appointment a where a.status = 'PENDING_PAYMENT'
+      and a.createdAt < :timeout"""
+  )
+  List<Appointment> findTimedOutPendingAppointments(
+      @Param("timeout") Instant timeout
+  );
+}
