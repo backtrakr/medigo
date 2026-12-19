@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  config:
+    import: "optional:configserver:http://localhost:8888"
+
+  profiles:
+    active: dev
+
+app:
+
+  # CORS Configuration
+  cors:
+    # Origins allowed accessing the API.
+    allowed-origins:
+      - http://localhost:5173
+      - http://localhost:3000
+    # HTTP methods allowed by CORS.
+    allowed-methods: [ GET, POST, PUT, PATCH, DELETE, OPTIONS ]
+    # HTTP headers allowed by CORS.
+    allowed-headers: [ Authorization, Content-Type, X-Requested-With ]
+    # Response headers exposed to the browser.
+    exposed-headers:
+      - X-RateLimit-Remaining
+      - X-RateLimit-Replenish-Rate
+      - X-RateLimit-Burst-Capacity
+    # Allows browsers to send credentials with cross-origin requests.
+    allow-credentials: true
+    # How long browsers can cache the CORS preflight response.
+    max-age-seconds: 3600
