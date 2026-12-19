@@ -1,0 +1,15 @@
+# Frontend dependencies/build outputs
+node_modules
+dist
+dist-ssr
+.vite
+
+# Frontend local env overrides
+*.local
+
+# Frontend logs
+*.log
+npm-debug.log*
+
+# Environemnt variables
+.env
