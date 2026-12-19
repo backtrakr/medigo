@@ -1,0 +1,12 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: admin
+
+  config:
+    import: "optional:configserver:http://localhost:8888"
+
+  profiles:
+    active: dev
